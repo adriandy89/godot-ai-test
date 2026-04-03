@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://0bcymdoytx7o"]
+
+[ext_resource type="Script" uid="uid://db8es0528cimo" path="res://scenes/main_menu/main_menu.gd" id="1_fsom3"]
+
+[node name="MainMenu" type="Control" unique_id=1130710057]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_fsom3")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1043754448]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.06, 1)
+
+[node name="StarParticles" type="GPUParticles2D" parent="." unique_id=1105738307]
+unique_name_in_owner = true
+amount = 200
+lifetime = 6.0
+visibility_rect = Rect2(-960, -540, 1920, 1080)
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=317940449]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 80
+
+[node name="MainLayout" type="VBoxContainer" parent="ContentMargin" unique_id=1342234041]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="ContentMargin/MainLayout" unique_id=156685176]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 72
+text = "STELLAR DRIFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="ContentMargin/MainLayout" unique_id=676229634]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.8, 0.8)
+theme_override_font_sizes/font_size = 28
+text = "RPG Espacial"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="ContentMargin/MainLayout" unique_id=2024932077]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MenuButtons" type="VBoxContainer" parent="ContentMargin/MainLayout" unique_id=3990572]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="BtnNewGame" type="Button" parent="ContentMargin/MainLayout/MenuButtons" unique_id=938096741]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "  NUEVA PARTIDA  "
+
+[node name="BtnContinue" type="Button" parent="ContentMargin/MainLayout/MenuButtons" unique_id=930001819]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "  CONTINUAR  "
+
+[node name="BtnSettings" type="Button" parent="ContentMargin/MainLayout/MenuButtons" unique_id=1363494214]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "  OPCIONES  "
+
+[node name="BtnCredits" type="Button" parent="ContentMargin/MainLayout/MenuButtons" unique_id=2116883573]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "  CRÉDITOS  "
+
+[node name="BtnQuit" type="Button" parent="ContentMargin/MainLayout/MenuButtons" unique_id=773818286]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "  SALIR  "
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=1115841463]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsMargin" type="MarginContainer" parent="SettingsPanel" unique_id=736656989]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel/SettingsMargin" unique_id=1020544861]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SettingsTitle" type="Label" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=1373903031]
+layout_mode = 2
+text = "OPCIONES"
+horizontal_alignment = 1
+
+[node name="LblMaster" type="Label" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=343057300]
+layout_mode = 2
+text = "Volumen General"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=1572360463]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="LblSFX" type="Label" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=1336974278]
+layout_mode = 2
+text = "Volumen SFX"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=304112526]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="LblMusic" type="Label" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=302139726]
+layout_mode = 2
+text = "Volumen Música"
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=1477339152]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.6
+
+[node name="FullscreenCheck" type="CheckButton" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=407978481]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pantalla Completa"
+
+[node name="BtnSettingsBack" type="Button" parent="SettingsPanel/SettingsMargin/SettingsVBox" unique_id=871734075]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VOLVER"
+
+[node name="CreditsPanel" type="PanelContainer" parent="." unique_id=234336243]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditsMargin" type="MarginContainer" parent="CreditsPanel" unique_id=2146470646]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CreditsVBox" type="VBoxContainer" parent="CreditsPanel/CreditsMargin" unique_id=595873165]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreditsTitle" type="Label" parent="CreditsPanel/CreditsMargin/CreditsVBox" unique_id=1211211439]
+layout_mode = 2
+text = "CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="CreditsPanel/CreditsMargin/CreditsVBox" unique_id=2144160104]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[center][b]STELLAR DRIFT[/b]
+RPG Espacial
+
+[b]Desarrollo[/b]
+AI-Assisted Development
+
+[b]Assets[/b]
+Kenney.nl
+Space Shooter Redux
+Space Shooter Extension
+Planets Pack
+UI Pack Space Expansion
+Digital Audio Pack
+Sci-Fi Sounds Pack
+Alien UFO Pack
+
+[b]Motor[/b]
+Godot Engine 4.6
+
+[b]Fuentes[/b]
+Kenney Future Font[/center]"
+
+[node name="BtnCreditsBack" type="Button" parent="CreditsPanel/CreditsMargin/CreditsVBox" unique_id=343998790]
+unique_name_in_owner = true
+layout_mode = 2
+text = "VOLVER"

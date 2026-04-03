@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://pmhi1bv5yfr3"]
+
+[ext_resource type="Script" uid="uid://beixiqlkco5is" path="res://scenes/ship_interior/ship_interior.gd" id="1_dj3dc"]
+
+[node name="ShipInterior" type="Control" unique_id=576836959]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_dj3dc")

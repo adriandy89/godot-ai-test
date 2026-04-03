@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dc8ffqj6hu1b"]
+
+[ext_resource type="Script" uid="uid://chheihmthuusn" path="res://scenes/station/station.gd" id="1_fwkoa"]
+
+[node name="Station" type="Control" unique_id=1030150911]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fwkoa")
+
+[node name="Background" type="ColorRect" parent="." unique_id=181587466]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.1, 1)
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1779198912]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="MainHBox" type="HBoxContainer" parent="MainMargin" unique_id=1216473976]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Sidebar" type="PanelContainer" parent="MainMargin/MainHBox" unique_id=2109556487]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="SideMargin" type="MarginContainer" parent="MainMargin/MainHBox/Sidebar" unique_id=1255616407]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="SideVBox" type="VBoxContainer" parent="MainMargin/MainHBox/Sidebar/SideMargin" unique_id=262530946]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StationNameLabel" type="Label" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=402128289]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Estación Central"
+horizontal_alignment = 1
+
+[node name="FactionLabel" type="Label" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=23695973]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Confederación Estelar"
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1385600669]
+layout_mode = 2
+
+[node name="PlayerCredits" type="Label" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1510676372]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1000 CR"
+
+[node name="PlayerFuel" type="Label" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=699959335]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fuel: 500"
+
+[node name="Sep2" type="HSeparator" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=2072222947]
+layout_mode = 2
+
+[node name="BtnHangar" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=2073963687]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "HANGAR"
+
+[node name="BtnMercado" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=2136776555]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "MERCADO"
+
+[node name="BtnCantina" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1097846862]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "CANTINA"
+
+[node name="BtnMisiones" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1100626810]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "MISIONES"
+
+[node name="SideSpacer" type="Control" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1455202564]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnSalir" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=938875229]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "SALIR DE LA ESTACIÓN"
+
+[node name="BtnAstillero" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1133275924]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "ASTILLERO"
+
+[node name="BtnCrafting" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=635481413]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "FABRICAR"
+
+[node name="BtnGuardar" type="Button" parent="MainMargin/MainHBox/Sidebar/SideMargin/SideVBox" unique_id=1684387922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "GUARDAR"
+
+[node name="ContentPanel" type="PanelContainer" parent="MainMargin/MainHBox" unique_id=243610794]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContentMargin" type="MarginContainer" parent="MainMargin/MainHBox/ContentPanel" unique_id=601356067]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Scroll" type="ScrollContainer" parent="MainMargin/MainHBox/ContentPanel/ContentMargin" unique_id=1816046463]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentContainer" type="VBoxContainer" parent="MainMargin/MainHBox/ContentPanel/ContentMargin/Scroll" unique_id=1859286891]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10

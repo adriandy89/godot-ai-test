@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://doh3r02firj3l"]
+
+[ext_resource type="Script" uid="uid://dg0uexrb58ggl" path="res://scenes/star_system/star_system.gd" id="1_l8s3j"]
+[ext_resource type="Script" uid="uid://nbd2uuc64n1j" path="res://scripts/entities/player_ship.gd" id="2_hl2vc"]
+[ext_resource type="Script" path="res://scripts/utils/screen_shake.gd" id="3_hl2vc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jisub"]
+radius = 100.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dnqdc"]
+radius = 20.0
+height = 60.0
+
+[node name="StarSystem" type="Node2D" unique_id=291676001]
+script = ExtResource("1_l8s3j")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=657897211]
+
+[node name="World" type="Node2D" parent="." unique_id=334639794]
+
+[node name="Planets" type="Node2D" parent="World" unique_id=2069129126]
+
+[node name="Stations" type="Node2D" parent="World" unique_id=1491786412]
+
+[node name="Asteroids" type="Node2D" parent="World" unique_id=2073879790]
+
+[node name="Enemies" type="Node2D" parent="World" unique_id=1411625953]
+
+[node name="Projectiles" type="Node2D" parent="World" unique_id=780501451]
+
+[node name="Loot" type="Node2D" parent="World" unique_id=558924168]
+
+[node name="PlayerShip" type="CharacterBody2D" parent="World" unique_id=179526705]
+script = ExtResource("2_hl2vc")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/PlayerShip" unique_id=1322813865]
+
+[node name="WeaponMount" type="Marker2D" parent="World/PlayerShip" unique_id=716449404]
+position = Vector2(0, -40)
+
+[node name="ShieldSprite" type="Sprite2D" parent="World/PlayerShip" unique_id=608484913]
+visible = false
+modulate = Color(0.3, 0.6, 1, 0.3)
+
+[node name="InteractionArea" type="Area2D" parent="World/PlayerShip" unique_id=498838159]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="World/PlayerShip/InteractionArea" unique_id=1277446021]
+shape = SubResource("CircleShape2D_jisub")
+
+[node name="Camera2D" type="Camera2D" parent="World/PlayerShip" unique_id=918302306]
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+script = ExtResource("3_hl2vc")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="World/PlayerShip" unique_id=1613113366]
+shape = SubResource("CapsuleShape2D_dnqdc")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1099506773]
+
+[node name="LeftPanel" type="VBoxContainer" parent="HUD" unique_id=1065565239]
+custom_minimum_size = Vector2(250, 160)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="SystemNameLabel" type="Label" parent="HUD/LeftPanel" unique_id=2048411481]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sistema Sol"
+
+[node name="LblHP" type="Label" parent="HUD/LeftPanel" unique_id=70490266]
+layout_mode = 2
+text = "HP"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/LeftPanel" unique_id=1899731296]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="LblShield" type="Label" parent="HUD/LeftPanel" unique_id=1198685863]
+layout_mode = 2
+text = "Escudo"
+
+[node name="ShieldBar" type="ProgressBar" parent="HUD/LeftPanel" unique_id=1295796531]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="LblEnergy" type="Label" parent="HUD/LeftPanel" unique_id=39367827]
+layout_mode = 2
+text = "Energía"
+
+[node name="EnergyBar" type="ProgressBar" parent="HUD/LeftPanel" unique_id=1418193272]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="SpeedLabel" type="Label" parent="HUD/LeftPanel" unique_id=1471397569]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 m/s"
+
+[node name="InteractionLabel" type="Label" parent="HUD" unique_id=1645708176]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 40)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -23.0
+offset_right = 56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "[E] Interactuar"
+horizontal_alignment = 1
+
+[node name="Minimap" type="Control" parent="HUD" unique_id=857984441]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0

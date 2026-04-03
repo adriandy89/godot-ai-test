@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c56glynqio4jq"]
+
+[ext_resource type="Script" uid="uid://cn03lpnxbsbfd" path="res://scenes/derelict/derelict.gd" id="1_cpvld"]
+
+[node name="Derelict" type="Control" unique_id=1106323498]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_cpvld")

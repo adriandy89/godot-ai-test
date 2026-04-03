@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dobiht28wp43r"]
+
+[ext_resource type="Script" uid="uid://b42gurgmg5kt5" path="res://scenes/planet_surface/planet_surface.gd" id="1_63v77"]
+
+[node name="PlanetSurface" type="Node2D" unique_id=1594712574]
+script = ExtResource("1_63v77")

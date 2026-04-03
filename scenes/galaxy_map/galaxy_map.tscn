@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://m78eqary16yf"]
+
+[ext_resource type="Script" uid="uid://csxayp17703ta" path="res://scenes/galaxy_map/galaxy_map.gd" id="1_bs5lg"]
+[ext_resource type="Script" uid="uid://c021w3sl4a36x" path="res://scenes/galaxy_map/connections_draw.gd" id="2_qnr41"]
+
+[node name="GalaxyMap" type="Control" unique_id=877604680]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bs5lg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1236849941]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.01, 0.04, 1)
+
+[node name="MapContainer" type="Control" parent="." unique_id=57414962]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ConnectionsDraw" type="Control" parent="MapContainer" unique_id=342873060]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_qnr41")
+
+[node name="SystemsContainer" type="Control" parent="MapContainer" unique_id=557255044]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="PlayerIcon" type="TextureRect" parent="MapContainer" unique_id=965176168]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+stretch_mode = 5
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2071785585]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD" unique_id=934348902]
+custom_minimum_size = Vector2(0, 50)
+anchors_preset = 10
+anchor_right = 1.0
+theme_override_constants/separation = 20
+
+[node name="FuelLabel" type="Label" parent="HUD/TopBar" unique_id=1297540864]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fuel: 500 / 500"
+
+[node name="FuelBar" type="ProgressBar" parent="HUD/TopBar" unique_id=2044558968]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="TopSpacer" type="Control" parent="HUD/TopBar" unique_id=1119720195]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CreditsLabel" type="Label" parent="HUD/TopBar" unique_id=697902552]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1000 CR"
+horizontal_alignment = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="HUD" unique_id=2145836036]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(320, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+
+[node name="InfoMargin" type="MarginContainer" parent="HUD/InfoPanel" unique_id=1640442717]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="InfoVBox" type="VBoxContainer" parent="HUD/InfoPanel/InfoMargin" unique_id=1046017842]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblSystemName" type="Label" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=8712601]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Sistema"
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=1162963939]
+layout_mode = 2
+
+[node name="LblSystemInfo" type="RichTextLabel" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=1284261631]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="InfoSpacer" type="Control" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=1949411021]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnTravel" type="Button" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=530065324]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "VIAJAR"
+
+[node name="BtnEnter" type="Button" parent="HUD/InfoPanel/InfoMargin/InfoVBox" unique_id=991659173]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+text = "ENTRAR AL SISTEMA"
